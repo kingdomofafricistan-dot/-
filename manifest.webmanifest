@@ -1,5 +1,5 @@
 {
-  "name": "Africistan Connect - مجلس الوزراء",
+  "name": "Africistan Connect 2.1 - مجلس الوزراء",
   "short_name": "Africistan Connect",
   "lang": "ar",
   "dir": "rtl",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#080e0c",
   "theme_color": "#09110f",
-  "description": "منصة تنظيم جلسات مجلس الوزراء في مملكة أفريقستان العربية الإسلامية",
+  "description": "منصة المداولات وجدول الأعمال والقرارات في مملكة أفريقستان العربية الإسلامية",
   "icons": [
     {
       "src": "./icon.svg",
