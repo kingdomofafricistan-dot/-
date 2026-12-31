@@ -1,0 +1,8 @@
+name = "africistan-connect-api"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[vars]
+APP_ENV = "development"
+# Set ALLOWED_ORIGIN to the exact deployed PWA origin before production.
+ALLOWED_ORIGIN = "https://kingdomofafricistan-dot.github.io"
