@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09110f">
+<meta name="description" content="منصة تنظيم جلسات مجلس الوزراء في مملكة أفريقستان العربية الإسلامية">
+<title>Africistan Connect | مجلس الوزراء</title>
+<style>
+:root{color-scheme:dark;--bg:#080e0c;--panel:#0d1713;--panel2:#111e19;--card:#14231d;--gold:#d7b65d;--gold2:#f2d98f;--green:#4bc58a;--red:#e97878;--text:#edf2ed;--muted:#91a49a;--line:#d7b65d2b;--shadow:0 18px 55px #0006}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#1b3428 0,#0a120f 48%,#070c0a 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100dvh;display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1700px;margin:auto}
+.sidebar{background:#0b1512eF;border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:18px;min-height:100dvh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 4px 18px;border-bottom:1px solid var(--line)}
+.logo{width:46px;height:46px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-weight:900;letter-spacing:1px;background:linear-gradient(145deg,#d7b65d2b,#d7b65d08);box-shadow:inset 0 0 20px #d7b65d12}
+.brand b{display:block;color:var(--gold2);font-size:14px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.side-label{color:#71877b;font-size:10px;font-weight:800;letter-spacing:1.3px;padding:0 8px;margin-bottom:-8px}
+.rooms{display:grid;gap:6px}.room{width:100%;border:1px solid transparent;background:transparent;color:#b8c8bf;text-align:right;border-radius:10px;padding:12px 11px;display:flex;align-items:center;gap:10px;font-size:12px;transition:.18s}
+.room:hover{background:#ffffff08}.room.active{background:linear-gradient(90deg,#d7b65d10,#d7b65d20);border-color:#d7b65d65;color:var(--gold2);font-weight:750}
+.room .dot{width:7px;height:7px;border-radius:50%;background:#667b70}.room.active .dot{background:var(--gold);box-shadow:0 0 10px #d7b65d}
+.sidebar-bottom{margin-top:auto;display:grid;gap:10px}.status-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#ffffff04}.status-line{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin:5px 0}.status-line strong{color:var(--gold2);font-weight:700}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100dvh}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);background:#0b1512b8;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
+.page-title h1{font-size:17px;margin:0 0 4px;font-weight:750}.page-title p{font-size:11px;color:var(--muted);margin:0}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.select,.field{background:#0a120f;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 11px;font-size:12px;outline:none;min-width:0}.select:focus,.field:focus{border-color:var(--gold)}
+.btn{border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#d7b65d12;color:var(--gold2);font-size:11px;font-weight:750;transition:.18s}.btn:hover{background:#d7b65d25;border-color:#d7b65d88;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#e4c66f,#b48c32);color:#17130a;border-color:#e8ce82}.btn.green{color:#8de0b5;border-color:#4bc58a55;background:#4bc58a12}.btn.red{color:#f3a1a1;border-color:#e9787855;background:#e9787812}.btn.ghost{background:transparent;color:var(--muted)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.content{width:min(1250px,100%);margin:0 auto;padding:22px 24px 30px;display:grid;gap:16px;flex:1}
+.hero{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:linear-gradient(115deg,#d7b65d12,#102019 45%,#0c1712);display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #d7b65d15;border-radius:50%;left:-85px;top:-135px;box-shadow:0 0 0 25px #d7b65d08,0 0 0 55px #d7b65d05}
+.eyebrow{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:1px}.hero h2{font-size:19px;margin:7px 0 5px}.hero p{font-size:11px;color:var(--muted);margin:0;line-height:1.8}.hero-mark{font-size:34px;color:#d7b65d66;font-weight:900;letter-spacing:2px;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1814}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font-size:20px;color:var(--gold2);margin-top:5px;font-weight:750}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:14px;min-height:430px}
+.chat-panel,.right-panel{border:1px solid var(--line);border-radius:14px;background:#0b1512d9;min-width:0;overflow:hidden}
+.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h3{font-size:12px;margin:0}.panel-head small{font-size:10px;color:var(--muted)}
+.messages{height:390px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.empty{text-align:center;margin:auto;color:var(--muted);font-size:12px;line-height:2}.empty span{display:block;font-size:26px;margin-bottom:8px;color:var(--gold)}
+.message{max-width:min(82%,620px);align-self:flex-start;border:1px solid #ffffff12;background:#14221c;border-radius:12px 12px 12px 3px;padding:10px 12px;line-height:1.65;overflow-wrap:anywhere}.message.mine{align-self:flex-end;background:#d7b65d13;border-color:#d7b65d45;border-radius:12px 12px 3px 12px}.message.system{align-self:center;max-width:95%;text-align:center;background:#4bc58a0c;border-color:#4bc58a35;color:#a8dfc0;font-size:10px;padding:7px 12px}.meta{font-size:9px;color:var(--gold2);margin-bottom:5px;display:flex;gap:7px;flex-wrap:wrap}.body{font-size:12px;white-space:pre-wrap}.audio-player{max-width:230px;width:100%;height:34px}
+.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:center}.composer .field{flex:1}.composer-tools{display:flex;gap:6px}
+.right-panel{display:flex;flex-direction:column}.right-section{padding:14px;border-bottom:1px solid var(--line)}.right-section:last-child{border-bottom:0}.right-section h3{font-size:11px;margin:0 0 12px;color:var(--gold2)}.participant{display:flex;align-items:center;gap:9px;margin:10px 0}.avatar{width:29px;height:29px;border-radius:9px;background:#d7b65d18;border:1px solid #d7b65d40;display:grid;place-items:center;color:var(--gold2);font-size:10px;font-weight:800}.participant b{display:block;font-size:10px}.participant small{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.quick-grid .btn{padding:10px 5px}
+.vote-card{border:1px solid #d7b65d55;border-radius:11px;padding:11px;background:#d7b65d0b}.vote-card p{font-size:11px;line-height:1.7;margin:0 0 10px}.vote-actions{display:flex;gap:7px}.vote-actions .btn{flex:1}.vote-result{font-size:10px;color:var(--muted);margin-top:10px}
+.stage{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.stage.show{display:grid}.tile{min-height:125px;background:#111e19;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center}.tile video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.tile span{z-index:1;background:#07100dcc;padding:5px 9px;border-radius:20px;font-size:10px}
+.notice{border:1px solid #d7b65d3b;background:#d7b65d0b;color:#c9c1a7;border-radius:10px;padding:10px 12px;font-size:10px;line-height:1.8}
+.modal-backdrop{position:fixed;inset:0;background:#000a;z-index:30;display:none;place-items:center;padding:16px}.modal-backdrop.open{display:grid}.modal{width:min(450px,100%);background:#101b16;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.modal h3{font-size:15px;margin:0 0 14px}.modal label{display:block;color:var(--muted);font-size:10px;margin:12px 0 6px}.modal input,.modal textarea,.modal select{width:100%}.modal textarea{min-height:85px;resize:vertical}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px}
+.toast{position:fixed;bottom:18px;left:18px;z-index:60;background:#14231d;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:11px 14px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none}.footer{color:#61756a;text-align:center;font-size:9px;padding-top:2px}
+@media(max-width:1000px){.workspace{grid-template-columns:minmax(0,1fr)}.right-panel{display:grid;grid-template-columns:1fr 1fr}.right-section{border-left:1px solid var(--line)}.right-section:nth-child(2){border-left:0}.right-section:last-child{grid-column:1/-1}}
+@media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(310px,86vw);min-height:0;transform:translateX(105%);transition:.22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.topbar{padding:12px 14px;align-items:flex-start}.page-title h1{font-size:14px}.page-title p{font-size:9px}.top-actions{justify-content:flex-end}.top-actions .select{max-width:145px;padding:8px 7px;font-size:10px}.mobile-menu{display:inline-flex}.top-actions .btn{padding:8px;font-size:10px}.content{padding:14px 12px 22px}.hero{padding:15px}.hero h2{font-size:16px}.hero-mark{font-size:25px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:10px}.stat strong{font-size:17px}.messages{height:48dvh;min-height:260px;padding:12px}.message{max-width:90%}.right-panel{grid-template-columns:1fr}.right-section{border-left:0;border-bottom:1px solid var(--line)}.right-section:last-child{grid-column:auto}.composer{padding:9px;gap:5px}.composer .btn{padding:9px}.composer-tools{gap:4px}.composer-tools .btn{padding:8px 7px}.workspace{min-height:0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">AFR</div><div><b>Africistan Connect</b><small>مجلس الوزراء • شهدياز</small></div></div>
+  <div class="side-label">غرف المجلس</div>
+  <nav class="rooms" id="rooms"></nav>
+  <div class="sidebar-bottom">
+    <div class="side-label">حالة الجلسة</div>
+    <div class="status-card">
+      <div class="status-line"><span>التخزين</span><strong>محلي على الجهاز</strong></div>
+      <div class="status-line"><span>قناة الأجهزة</span><strong id="channelStatus">غير متصل</strong></div>
+      <div class="status-line"><span>حالة الإنترنت</span><strong id="netStatus">—</strong></div>
+    </div>
+    <button class="btn" id="exportBtn">تصدير محضر الجلسة</button>
+    <button class="btn ghost" id="clearBtn">مسح رسائل الغرفة الحالية</button>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="btn mobile-menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
+    <div class="page-title"><h1 id="roomTitle">الجلسة العامة</h1><p>منصة تنسيق داخلية • مملكة أفريقستان العربية الإسلامية</p></div>
+  </div>
+  <div class="top-actions">
+    <select class="select" id="role" aria-label="الصفة الوزارية">
+      <option>الملك عبد العزيز الأول</option><option>وزير الخارجية</option><option>وزير المالية والخزانة</option><option>وزير الدفاع والأمن</option><option>وزير الداخلية</option><option>وزير الاتصالات وتكنولوجيا المعلومات</option><option>مستشار المجلس</option>
+    </select>
+    <button class="btn" id="bleBtn">ربط بلوتوث</button>
+    <button class="btn primary" id="voteBtn">تصويت جديد</button>
+  </div>
+</header>
+<section class="content">
+  <div class="hero"><div><div class="eyebrow">منصة المجلس الوزاري • الإصدار 2.0</div><h2>إدارة الجلسات والقرارات السيادية</h2><p>مساحة عمل محلية لتنظيم المداولات، تسجيل المحاضر، وإجراء التصويتات الداخلية.</p></div><div class="hero-mark">AFR</div></div>
+  <div class="stats">
+    <div class="stat"><small>رسائل هذه الغرفة</small><strong id="messageCount">0</strong></div>
+    <div class="stat"><small>عدد التصويتات</small><strong id="voteCount">0</strong></div>
+    <div class="stat"><small>صفة المستخدم</small><strong id="roleShort" style="font-size:13px">الملك</strong></div>
+    <div class="stat"><small>نوع الجلسة</small><strong style="font-size:13px">داخلية</strong></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="workspace">
+    <section class="chat-panel">
+      <div class="panel-head"><h3>سجل المداولات</h3><small id="roomCount">الغرفة الحالية</small></div>
+      <div class="messages" id="messages"><div class="empty"><span>✦</span>لا توجد رسائل بعد<br>ابدأ بتسجيل أول مداخلة في الجلسة.</div></div>
+      <form class="composer" id="composer">
+        <input class="field" id="messageInput" maxlength="3000" autocomplete="off" placeholder="اكتب مداخلة أو توجيهًا وزاريًا...">
+        <div class="composer-tools"><button class="btn" type="button" id="voiceBtn" title="رسالة صوتية">🎙</button><button class="btn" type="submit">إرسال</button></div>
+      </form>
+    </section>
+    <aside class="right-panel">
+      <div class="right-section"><h3>أدوات الجلسة</h3><div class="quick-grid">
+        <button class="btn" id="audioBtn">تشغيل الميكروفون</button><button class="btn" id="videoBtn">معاينة الكاميرا</button>
+        <button class="btn" id="screenBtn">مشاركة الشاشة</button><button class="btn" id="stopBtn">إيقاف الوسائط</button>
+      </div></div>
+      <div class="right-section"><h3>الحضور الافتراضي</h3>
+        <div class="participant"><div class="avatar">م</div><div><b>الملك عبد العزيز الأول</b><small>رئاسة المجلس</small></div></div>
+        <div class="participant"><div class="avatar">خ</div><div><b>وزارة الخارجية</b><small>عضو مجلس</small></div></div>
+        <div class="participant"><div class="avatar">م</div><div><b>وزارة المالية</b><small>عضو مجلس</small></div></div>
+        <div class="participant"><div class="avatar">د</div><div><b>وزارة الدفاع والأمن</b><small>عضو مجلس</small></div></div>
+        <small style="color:var(--muted);font-size:9px">قائمة تنظيمية افتراضية وليست حضورًا متصلًا فعليًا.</small>
+      </div>
+      <div class="right-section" id="voteSection"><h3>التصويت الجاري</h3><div id="voteContent" class="notice">لا يوجد تصويت نشط حاليًا.</div></div>
+    </aside>
+  </div>
+  <div class="notice">تنبيه تقني: الرسائل تُحفظ في هذا المتصفح فقط. يمكن مزامنة نوافذ المتصفح على الجهاز نفسه، أو إرسال نصوص عبر أجهزة بلوتوث متوافقة مع Nordic UART Service. لا يوجد حاليًا خادم مركزي أو اتصال وزاري عبر الإنترنت بين أجهزة مختلفة؛ كما أن الصوت والكاميرا والشاشة معاينة محلية وليست مؤتمرًا مرئيًا متعدد الأطراف.</div>
+  <div class="footer">Africistan Connect • نظام داخلي تجريبي لإدارة أعمال المجلس • البيانات محفوظة محليًا على جهازك</div>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="voteModal"><div class="modal">
+  <h3>إنشاء تصويت وزاري</h3>
+  <label for="voteQuestion">موضوع القرار أو السؤال</label><textarea class="field" id="voteQuestion" maxlength="500" placeholder="اكتب نص التصويت بوضوح..."></textarea>
+  <label for="voteDuration">مدة التصويت</label><select class="select" id="voteDuration"><option value="0">مفتوح حتى الإغلاق اليدوي</option><option value="15">15 دقيقة (محلي)</option><option value="60">ساعة واحدة (محلي)</option></select>
+  <div class="modal-actions"><button class="btn primary" id="createVote">بدء التصويت</button><button class="btn ghost" id="cancelVote">إلغاء</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const ROOMS=["الجلسة العامة","الخزانة والدينار (7 غرام ذهب)","أمن بئر طويل","المشاريع السيادية","التعمير والإنتاج الزراعي"];
+const DB="afc_v2_messages_",VOTE="afc_v2_votes_",ROLE="afc_v2_role";
+let room=ROOMS[0],stream=null,recorder=null,recordChunks=[],bleDevice=null,bleTx=null,bleRx=null,activeVote=null,toastTimer=null;
+const bc=("BroadcastChannel" in window)?new BroadcastChannel("africistan_connect_v2"):null;
+function safeParse(s,fallback){try{return JSON.parse(s)||fallback}catch(e){return fallback}}
+function getMessages(r){return safeParse(localStorage.getItem(DB+r),[])}
+function setMessages(r,a){try{localStorage.setItem(DB+r,JSON.stringify(a.slice(-250)))}catch(e){notify("مساحة التخزين غير كافية على هذا الجهاز")}}
+function getVotes(){return safeParse(localStorage.getItem(VOTE),[])}
+function saveVotes(v){try{localStorage.setItem(VOTE,JSON.stringify(v.slice(-100)))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function notify(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function now(){return new Date().toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}
+function currentRole(){return $("role").value}
+function addMessage(data,send){const list=getMessages(room);list.push(data);setMessages(room,list);renderMessages();if(send&&bc)bc.postMessage({room:room,item:data})}
+function system(text){addMessage({type:"system",text:text,time:now()},true)}
+function renderRooms(){$("rooms").innerHTML=ROOMS.map((r,i)=>'<button class="room '+(r===room?"active":"")+'" data-room="'+i+'"><span class="dot"></span><span>'+esc(r)+'</span></button>').join("");document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>{room=ROOMS[Number(b.dataset.room)];$("sidebar").classList.remove("open");renderRooms();renderAll()}))}
+function renderMessages(){
+ const list=getMessages(room),el=$("messages");$("messageCount").textContent=list.filter(m=>m.type!=="system").length;$("roomCount").textContent=list.length+" سجل";
+ if(!list.length){el.innerHTML='<div class="empty"><span>✦</span>لا توجد رسائل بعد<br>ابدأ بتسجيل أول مداخلة في الجلسة.</div>';return}
+ el.innerHTML=list.map(m=>{
+  if(m.type==="system")return '<div class="message system">'+esc(m.text||"")+' <span style="opacity:.65">• '+esc(m.time||"")+'</span></div>';
+  const body=m.audio?'<audio class="audio-player" controls src="'+m.audio+'"></audio>':esc(m.text||"");
+  return '<article class="message '+(m.sender===currentRole()?"mine":"")+'"><div class="meta"><b>'+esc(m.sender||"عضو")+'</b><span>'+esc(m.time||"")+'</span><span>'+esc(m.via||"محلي")+'</span></div><div class="body">'+body+'</div></article>';
+ }).join("");
+ el.scrollTop=el.scrollHeight;
+}
+function renderVote(){
+ const v=activeVote;$("voteCount").textContent=getVotes().length;
+ if(!v){$("voteContent").className="notice";$("voteContent").textContent="لا يوجد تصويت نشط حاليًا.";return}
+ const total=v.yes+v.no,closed=v.closed;
+ $("voteContent").className="vote-card";
+ $("voteContent").innerHTML='<p><b>'+esc(v.question)+'</b></p><div class="vote-actions"><button class="btn green" id="yesVote" '+(closed?"disabled":"")+'>موافق</button><button class="btn red" id="noVote" '+(closed?"disabled":"")+'>معارض</button></div><div class="vote-result">موافق: '+v.yes+' • معارض: '+v.no+' • إجمالي: '+total+'</div><div class="vote-actions" style="margin-top:9px"><button class="btn ghost" id="closeVote" '+(closed?"disabled":"")+'>إغلاق التصويت</button></div><div class="vote-result">'+(closed?"تم إغلاق التصويت":"تصويت محلي على هذا الجهاز فقط")+'</div>';
+ $("yesVote")?.addEventListener("click",()=>castVote("yes"));$("noVote")?.addEventListener("click",()=>castVote("no"));$("closeVote")?.addEventListener("click",closeVote);
+}
+function renderAll(){$("roomTitle").textContent=room;renderMessages();renderVote();$("roleShort").textContent=currentRole().replace("وزير ","").slice(0,12)}
+function sendMessage(e){e.preventDefault();const value=$("messageInput").value.trim();if(!value)return;addMessage({type:"chat",sender:currentRole(),text:value,time:now(),via:"محلي"},true);$("messageInput").value=""}
+function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}activeVote={id:Date.now(),question:q,yes:0,no:0,voters:[],closed:false,created:now()};getVotes().push;saveVotes(getVotes().concat([{question:q,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
+function castVote(choice){if(!activeVote||activeVote.closed)return;const who=currentRole();if(activeVote.voters.includes(who)){notify("تم تسجيل صوت هذه الصفة بالفعل");return}activeVote.voters.push(who);if(choice==="yes")activeVote.yes++;else activeVote.no++;renderVote();system("صوّت "+who+": "+(choice==="yes"?"موافق":"معارض"))}
+function closeVote(){if(!activeVote||activeVote.closed)return;activeVote.closed=true;saveVotes(getVotes().concat([{question:activeVote.question,yes:activeVote.yes,no:activeVote.no,closed:now(),status:"مغلق"}]));renderVote();system("تم إغلاق التصويت. موافق: "+activeVote.yes+"، معارض: "+activeVote.no)}
+function exportMinutes(){const payload={app:"Africistan Connect",version:"2.0",room:room,exportedAt:new Date().toISOString(),messages:getMessages(room),activeVote:activeVote};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});download(blob,"africistan-minutes-"+Date.now()+".json")}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function clearRoom(){if(!confirm("هل تريد مسح جميع رسائل هذه الغرفة من هذا الجهاز؟ لا يمكن التراجع عن ذلك."))return;localStorage.removeItem(DB+room);renderMessages();notify("تم مسح سجل الغرفة من هذا الجهاز")}
+async function connectBLE(){
+ if(!navigator.bluetooth){notify("Web Bluetooth غير مدعوم في هذا المتصفح. جرّب Chrome على أندرويد.");return}
+ try{
+  bleDevice=await navigator.bluetooth.requestDevice({filters:[{services:["6e400001-b5a3-f393-e0a9-e50e24dcca9e"]}],optionalServices:["6e400001-b5a3-f393-e0a9-e50e24dcca9e"]});
+  bleDevice.addEventListener("gattserverdisconnected",()=>{bleTx=null;bleRx=null;$("channelStatus").textContent="غير متصل";$("bleBtn").textContent="ربط بلوتوث";notify("انقطع اتصال البلوتوث")});
+  const server=await bleDevice.gatt.connect(),service=await server.getPrimaryService("6e400001-b5a3-f393-e0a9-e50e24dcca9e");
+  bleTx=await service.getCharacteristic("6e400002-b5a3-f393-e0a9-e50e24dcca9e");
+  try{bleRx=await service.getCharacteristic("6e400003-b5a3-f393-e0a9-e50e24dcca9e");await bleRx.startNotifications();bleRx.addEventListener("characteristicvaluechanged",ev=>{const data=new TextDecoder().decode(ev.target.value);addMessage({type:"chat",sender:"جهاز Bluetooth",text:data,time:now(),via:"BLE وارد"},false)})}catch(e){bleRx=null}
+  $("channelStatus").textContent="متصل";$("bleBtn").textContent="متصل ✓";notify("تم الاتصال بجهاز "+(bleDevice.name||"Bluetooth"));
+ }catch(e){notify("تعذر الاتصال. تأكد من توافق الجهاز وخدمة Nordic UART.")}
+}
+async function sendBLE(text){if(!bleTx)return false;const bytes=new TextEncoder().encode(text);for(let i=0;i<bytes.length;i+=180){const part=bytes.slice(i,i+180);if(bleTx.writeValueWithoutResponse)await bleTx.writeValueWithoutResponse(part);else await bleTx.writeValue(part)}return true}
+async function toggleMic(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});s.getTracks().forEach(t=>t.stop());notify("تم اختبار الميكروفون بنجاح. استخدم زر التسجيل لإرسال رسالة صوتية.")}catch(e){notify("لم يُسمح بالوصول إلى الميكروفون")}}
+async function toggleStage(kind){
+ stopMedia();
+ try{
+  if(kind==="screen")stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+  else stream=await navigator.mediaDevices.getUserMedia({video:kind==="video",audio:kind==="audio"});
+  $("stage").classList.add("show");$("stage").innerHTML='<div class="tile"><video id="localVideo" autoplay playsinline muted></video><span>معاينة محلية • '+(kind==="screen"?"الشاشة":kind==="video"?"الكاميرا":"الميكروفون")+'</span></div>';
+  if(kind!=="audio")$("localVideo").srcObject=stream;
+  stream.getVideoTracks().forEach(t=>t.addEventListener("ended",stopMedia));notify("تم تشغيل المعاينة المحلية");
+ }catch(e){notify("تعذر تشغيل الوسائط. تحقق من الأذونات.")}
+}
+function stopMedia(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("stage").classList.remove("show");$("stage").innerHTML=""}
+async function voiceNote(){
+ if(recorder&&recorder.state==="recording"){recorder.stop();$("voiceBtn").textContent="🎙";return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){notify("التسجيل الصوتي غير مدعوم في هذا المتصفح");return}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];recorder=new MediaRecorder(s);recorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};recorder.onstop=()=>{s.getTracks().forEach(t=>t.stop());const blob=new Blob(recordChunks,{type:recorder.mimeType||"audio/webm"});if(blob.size>2_000_000){notify("الرسالة الصوتية كبيرة جدًا؛ حاول تسجيل مقطع أقصر");return}const reader=new FileReader();reader.onload=()=>addMessage({type:"chat",sender:currentRole(),audio:reader.result,time:now(),via:"رسالة صوتية محلية"},true);reader.readAsDataURL(blob)};recorder.start();$("voiceBtn").textContent="■";notify("بدأ التسجيل. اضغط الزر مرة أخرى للإيقاف.")}catch(e){notify("تعذر الوصول إلى الميكروفون")}
+}
+$("composer").addEventListener("submit",sendMessage);
+$("role").value=localStorage.getItem(ROLE)||"الملك عبد العزيز الأول";
+$("role").addEventListener("change",()=>{localStorage.setItem(ROLE,currentRole());renderAll()});
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("voteBtn").addEventListener("click",()=>$("voteModal").classList.add("open"));
+$("cancelVote").addEventListener("click",()=>$("voteModal").classList.remove("open"));
+$("createVote").addEventListener("click",startVote);
+$("exportBtn").addEventListener("click",exportMinutes);
+$("clearBtn").addEventListener("click",clearRoom);
+$("bleBtn").addEventListener("click",connectBLE);
+$("voiceBtn").addEventListener("click",voiceNote);
+$("audioBtn").addEventListener("click",toggleMic);
+$("videoBtn").addEventListener("click",()=>toggleStage("video"));
+$("screenBtn").addEventListener("click",()=>toggleStage("screen"));
+$("stopBtn").addEventListener("click",()=>{stopMedia();notify("تم إيقاف المعاينة")});
+$("netStatus").textContent=navigator.onLine?"متاح":"غير متاح";
+window.addEventListener("online",()=>$("netStatus").textContent="متاح");
+window.addEventListener("offline",()=>$("netStatus").textContent="غير متاح");
+if(bc)bc.onmessage=ev=>{const d=ev.data;if(!d||d.room!==room||!d.item)return;const list=getMessages(room);if(!list.some(m=>m.id&&m.id===d.item.id)){list.push(d.item);setMessages(room,list);renderMessages()}};
+renderRooms();renderAll();
+})();
+</script>
+</body>
+</html>
