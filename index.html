@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#09110f">
+<link rel="manifest" href="./manifest.webmanifest">
 <meta name="description" content="منصة تنظيم جلسات مجلس الوزراء في مملكة أفريقستان العربية الإسلامية">
 <title>Africistan Connect | مجلس الوزراء</title>
 <style>
@@ -162,7 +163,7 @@ function renderVote(){
  $("yesVote")?.addEventListener("click",()=>castVote("yes"));$("noVote")?.addEventListener("click",()=>castVote("no"));$("closeVote")?.addEventListener("click",closeVote);
 }
 function renderAll(){$("roomTitle").textContent=room;renderMessages();renderVote();$("roleShort").textContent=currentRole().replace("وزير ","").slice(0,12)}
-function sendMessage(e){e.preventDefault();const value=$("messageInput").value.trim();if(!value)return;addMessage({type:"chat",sender:currentRole(),text:value,time:now(),via:"محلي"},true);$("messageInput").value=""}
+async function sendMessage(e){e.preventDefault();const value=$("messageInput").value.trim();if(!value)return;let via="محلي";if(bleTx){try{await sendBLE(currentRole()+": "+value);via="BLE + محلي"}catch(err){notify("تعذر إرسال الرسالة عبر البلوتوث؛ تم حفظها محليًا")}}addMessage({type:"chat",sender:currentRole(),text:value,time:now(),via:via},true);$("messageInput").value=""}
 function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}activeVote={id:Date.now(),question:q,yes:0,no:0,voters:[],closed:false,created:now()};getVotes().push;saveVotes(getVotes().concat([{question:q,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
 function castVote(choice){if(!activeVote||activeVote.closed)return;const who=currentRole();if(activeVote.voters.includes(who)){notify("تم تسجيل صوت هذه الصفة بالفعل");return}activeVote.voters.push(who);if(choice==="yes")activeVote.yes++;else activeVote.no++;renderVote();system("صوّت "+who+": "+(choice==="yes"?"موافق":"معارض"))}
 function closeVote(){if(!activeVote||activeVote.closed)return;activeVote.closed=true;saveVotes(getVotes().concat([{question:activeVote.question,yes:activeVote.yes,no:activeVote.no,closed:now(),status:"مغلق"}]));renderVote();system("تم إغلاق التصويت. موافق: "+activeVote.yes+"، معارض: "+activeVote.no)}
@@ -218,6 +219,7 @@ window.addEventListener("online",()=>$("netStatus").textContent="متاح");
 window.addEventListener("offline",()=>$("netStatus").textContent="غير متاح");
 if(bc)bc.onmessage=ev=>{const d=ev.data;if(!d||d.room!==room||!d.item)return;const list=getMessages(room);if(!list.some(m=>m.id&&m.id===d.item.id)){list.push(d.item);setMessages(room,list);renderMessages()}};
 renderRooms();renderAll();
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 })();
 </script>
 </body>
