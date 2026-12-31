@@ -44,6 +44,16 @@
 .modal-backdrop{position:fixed;inset:0;background:#000a;z-index:30;display:none;place-items:center;padding:16px}.modal-backdrop.open{display:grid}.modal{width:min(450px,100%);background:#101b16;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.modal h3{font-size:15px;margin:0 0 14px}.modal label{display:block;color:var(--muted);font-size:10px;margin:12px 0 6px}.modal input,.modal textarea,.modal select{width:100%}.modal textarea{min-height:85px;resize:vertical}.modal-actions{display:flex;gap:8px;justify-content:flex-start;margin-top:15px}
 .toast{position:fixed;bottom:18px;left:18px;z-index:60;background:#14231d;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:11px 14px;font-size:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateY(0)}
 .mobile-menu{display:none}.footer{color:#61756a;text-align:center;font-size:9px;padding-top:2px}
+.search{width:min(190px,35vw);padding:7px 9px;font-size:10px}
+.agenda-list,.decision-list{display:grid;gap:7px}
+.agenda-item,.decision-item{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid #ffffff12;background:#ffffff04;border-radius:9px}
+.agenda-item.done{opacity:.55}.agenda-item.done .agenda-text{text-decoration:line-through}
+.agenda-check{width:16px;height:16px;accent-color:#d7b65d;flex:none;margin-top:2px}
+.agenda-text,.decision-text{font-size:10px;line-height:1.6;overflow-wrap:anywhere;flex:1}
+.agenda-meta,.decision-meta{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.mini-btn{border:0;background:transparent;color:var(--muted);font-size:13px;padding:0 3px}
+.empty-mini{color:var(--muted);font-size:10px;line-height:1.7}
+@media print{body{background:#fff!important;color:#111!important}.sidebar,.topbar,.composer,.right-panel,.hero,.stats,.notice,.footer,.stage{display:none!important}.app,.main,.content,.workspace,.chat-panel{display:block!important;min-height:0!important;height:auto!important;background:#fff!important;border:0!important;padding:0!important}.messages{height:auto!important;overflow:visible!important}.message{max-width:100%!important;background:#fff!important;color:#111!important;border:1px solid #ddd!important;break-inside:avoid}.meta{color:#555!important}.body{color:#111!important}.message.system{color:#17633c!important}}
 @media(max-width:1000px){.workspace{grid-template-columns:minmax(0,1fr)}.right-panel{display:grid;grid-template-columns:1fr 1fr}.right-section{border-left:1px solid var(--line)}.right-section:nth-child(2){border-left:0}.right-section:last-child{grid-column:1/-1}}
 @media(max-width:700px){.app{display:block}.sidebar{position:fixed;z-index:20;top:0;bottom:0;right:0;width:min(310px,86vw);min-height:0;transform:translateX(105%);transition:.22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.topbar{padding:12px 14px;align-items:flex-start}.page-title h1{font-size:14px}.page-title p{font-size:9px}.top-actions{justify-content:flex-end}.top-actions .select{max-width:145px;padding:8px 7px;font-size:10px}.mobile-menu{display:inline-flex}.top-actions .btn{padding:8px;font-size:10px}.content{padding:14px 12px 22px}.hero{padding:15px}.hero h2{font-size:16px}.hero-mark{font-size:25px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:10px}.stat strong{font-size:17px}.messages{height:48dvh;min-height:260px;padding:12px}.message{max-width:90%}.right-panel{grid-template-columns:1fr}.right-section{border-left:0;border-bottom:1px solid var(--line)}.right-section:last-child{grid-column:auto}.composer{padding:9px;gap:5px}.composer .btn{padding:9px}.composer-tools{gap:4px}.composer-tools .btn{padding:8px 7px}.workspace{min-height:0}}
 </style>
@@ -61,7 +71,8 @@
       <div class="status-line"><span>قناة الأجهزة</span><strong id="channelStatus">غير متصل</strong></div>
       <div class="status-line"><span>حالة الإنترنت</span><strong id="netStatus">—</strong></div>
     </div>
-    <button class="btn" id="exportBtn">تصدير محضر الجلسة</button>
+    <button class="btn" id="exportBtn">تصدير محضر الجلسة JSON</button>
+    <button class="btn" id="printBtn">طباعة المحضر</button>
     <button class="btn ghost" id="clearBtn">مسح رسائل الغرفة الحالية</button>
   </div>
 </aside>
@@ -83,14 +94,14 @@
   <div class="hero"><div><div class="eyebrow">منصة المجلس الوزاري • الإصدار 2.0</div><h2>إدارة الجلسات والقرارات السيادية</h2><p>مساحة عمل محلية لتنظيم المداولات، تسجيل المحاضر، وإجراء التصويتات الداخلية.</p></div><div class="hero-mark">AFR</div></div>
   <div class="stats">
     <div class="stat"><small>رسائل هذه الغرفة</small><strong id="messageCount">0</strong></div>
-    <div class="stat"><small>عدد التصويتات</small><strong id="voteCount">0</strong></div>
-    <div class="stat"><small>صفة المستخدم</small><strong id="roleShort" style="font-size:13px">الملك</strong></div>
+    <div class="stat"><small>بنود جدول الأعمال</small><strong id="agendaCount">0</strong></div>
+    <div class="stat"><small>القرارات المسجلة</small><strong id="decisionCount">0</strong></div>
     <div class="stat"><small>نوع الجلسة</small><strong style="font-size:13px">داخلية</strong></div>
   </div>
   <div class="stage" id="stage"></div>
   <div class="workspace">
     <section class="chat-panel">
-      <div class="panel-head"><h3>سجل المداولات</h3><small id="roomCount">الغرفة الحالية</small></div>
+      <div class="panel-head"><h3>سجل المداولات</h3><div style="display:flex;align-items:center;gap:8px"><input class="field search" id="messageSearch" placeholder="بحث في الرسائل..." aria-label="بحث في الرسائل"><small id="roomCount">الغرفة الحالية</small></div></div>
       <div class="messages" id="messages"><div class="empty"><span>✦</span>لا توجد رسائل بعد<br>ابدأ بتسجيل أول مداخلة في الجلسة.</div></div>
       <form class="composer" id="composer">
         <input class="field" id="messageInput" maxlength="3000" autocomplete="off" placeholder="اكتب مداخلة أو توجيهًا وزاريًا...">
@@ -110,6 +121,8 @@
         <small style="color:var(--muted);font-size:9px">قائمة تنظيمية افتراضية وليست حضورًا متصلًا فعليًا.</small>
       </div>
       <div class="right-section" id="voteSection"><h3>التصويت الجاري</h3><div id="voteContent" class="notice">لا يوجد تصويت نشط حاليًا.</div></div>
+      <div class="right-section"><h3>جدول الأعمال</h3><div class="agenda-list" id="agendaList"></div><button class="btn" id="addAgendaBtn" style="width:100%;margin-top:9px">+ إضافة بند</button></div>
+      <div class="right-section"><h3>سجل القرارات</h3><div class="decision-list" id="decisionList"></div><button class="btn" id="addDecisionBtn" style="width:100%;margin-top:9px">+ تسجيل قرار</button></div>
     </aside>
   </div>
   <div class="notice">تنبيه تقني: الرسائل تُحفظ في هذا المتصفح فقط. يمكن مزامنة نوافذ المتصفح على الجهاز نفسه، أو إرسال نصوص عبر أجهزة بلوتوث متوافقة مع Nordic UART Service. لا يوجد حاليًا خادم مركزي أو اتصال وزاري عبر الإنترنت بين أجهزة مختلفة؛ كما أن الصوت والكاميرا والشاشة معاينة محلية وليست مؤتمرًا مرئيًا متعدد الأطراف.</div>
@@ -129,7 +142,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const ROOMS=["الجلسة العامة","الخزانة والدينار (7 غرام ذهب)","أمن بئر طويل","المشاريع السيادية","التعمير والإنتاج الزراعي"];
-const DB="afc_v2_messages_",VOTE="afc_v2_votes_",ROLE="afc_v2_role";
+const DB="afc_v2_messages_",VOTE="afc_v2_votes_",ROLE="afc_v2_role",AGENDA="afc_v2_agenda_",DECISIONS="afc_v2_decisions_",ACTIVE="afc_v2_active_vote_";
 let room=ROOMS[0],stream=null,recorder=null,recordChunks=[],bleDevice=null,bleTx=null,bleRx=null,activeVote=null,toastTimer=null;
 const bc=("BroadcastChannel" in window)?new BroadcastChannel("africistan_connect_v2"):null;
 function safeParse(s,fallback){try{return JSON.parse(s)||fallback}catch(e){return fallback}}
@@ -137,15 +150,20 @@ function getMessages(r){return safeParse(localStorage.getItem(DB+r),[])}
 function setMessages(r,a){try{localStorage.setItem(DB+r,JSON.stringify(a.slice(-250)))}catch(e){notify("مساحة التخزين غير كافية على هذا الجهاز")}}
 function getVotes(){return safeParse(localStorage.getItem(VOTE),[])}
 function saveVotes(v){try{localStorage.setItem(VOTE,JSON.stringify(v.slice(-100)))}catch(e){}}
+function getAgenda(){return safeParse(localStorage.getItem(AGENDA+room),[])}
+function saveAgenda(a){localStorage.setItem(AGENDA+room,JSON.stringify(a))}
+function getDecisions(){return safeParse(localStorage.getItem(DECISIONS+room),[])}
+function saveDecisions(a){localStorage.setItem(DECISIONS+room,JSON.stringify(a))}
+function saveActiveVote(){try{if(activeVote)localStorage.setItem(ACTIVE+room,JSON.stringify(activeVote));else localStorage.removeItem(ACTIVE+room)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function notify(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
 function now(){return new Date().toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}
 function currentRole(){return $("role").value}
 function addMessage(data,send){const item=Object.assign({id:String(Date.now())+"-"+Math.random().toString(36).slice(2)},data);const list=getMessages(room);list.push(item);setMessages(room,list);renderMessages();if(send&&bc)bc.postMessage({room:room,item:item})}
 function system(text){addMessage({type:"system",text:text,time:now()},true)}
-function renderRooms(){$("rooms").innerHTML=ROOMS.map((r,i)=>'<button class="room '+(r===room?"active":"")+'" data-room="'+i+'"><span class="dot"></span><span>'+esc(r)+'</span></button>').join("");document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>{room=ROOMS[Number(b.dataset.room)];$("sidebar").classList.remove("open");renderRooms();renderAll()}))}
+function renderRooms(){$("rooms").innerHTML=ROOMS.map((r,i)=>'<button class="room '+(r===room?"active":"")+'" data-room="'+i+'"><span class="dot"></span><span>'+esc(r)+'</span></button>').join("");document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>{room=ROOMS[Number(b.dataset.room)];activeVote=safeParse(localStorage.getItem(ACTIVE+room),null);$("sidebar").classList.remove("open");renderRooms();renderAll()}))}
 function renderMessages(){
- const list=getMessages(room),el=$("messages");$("messageCount").textContent=list.filter(m=>m.type!=="system").length;$("roomCount").textContent=list.length+" سجل";
+ const all=getMessages(room),q=($("messageSearch")?.value||"").trim().toLowerCase(),list=q?all.filter(m=>(m.text||"").toLowerCase().includes(q)||(m.sender||"").toLowerCase().includes(q)):all,el=$("messages");$("messageCount").textContent=all.filter(m=>m.type!=="system").length;$("roomCount").textContent=(q?list.length+" من ":"")+all.length+" سجل";
  if(!list.length){el.innerHTML='<div class="empty"><span>✦</span>لا توجد رسائل بعد<br>ابدأ بتسجيل أول مداخلة في الجلسة.</div>';return}
  el.innerHTML=list.map(m=>{
   if(m.type==="system")return '<div class="message system">'+esc(m.text||"")+' <span style="opacity:.65">• '+esc(m.time||"")+'</span></div>';
@@ -162,12 +180,24 @@ function renderVote(){
  $("voteContent").innerHTML='<p><b>'+esc(v.question)+'</b></p><div class="vote-actions"><button class="btn green" id="yesVote" '+(closed?"disabled":"")+'>موافق</button><button class="btn red" id="noVote" '+(closed?"disabled":"")+'>معارض</button></div><div class="vote-result">موافق: '+v.yes+' • معارض: '+v.no+' • إجمالي: '+total+'</div><div class="vote-actions" style="margin-top:9px"><button class="btn ghost" id="closeVote" '+(closed?"disabled":"")+'>إغلاق التصويت</button></div><div class="vote-result">'+(closed?"تم إغلاق التصويت":"تصويت محلي على هذا الجهاز فقط")+'</div>';
  $("yesVote")?.addEventListener("click",()=>castVote("yes"));$("noVote")?.addEventListener("click",()=>castVote("no"));$("closeVote")?.addEventListener("click",closeVote);
 }
-function renderAll(){$("roomTitle").textContent=room;renderMessages();renderVote();$("roleShort").textContent=currentRole().replace("وزير ","").slice(0,12)}
+function renderAgenda(){
+ const a=getAgenda();$("agendaCount").textContent=a.filter(x=>!x.done).length;
+ $("agendaList").innerHTML=a.length?a.map((x,i)=>'<div class="agenda-item '+(x.done?"done":"")+'"><input class="agenda-check" type="checkbox" data-agenda="'+i+'" '+(x.done?"checked":"")+' aria-label="إنجاز البند"><div class="agenda-text">'+esc(x.text)+'<span class="agenda-meta">'+esc(x.created||"")+'</span></div><button class="mini-btn" data-agenda-delete="'+i+'" aria-label="حذف البند">×</button></div>').join(''):'<div class="empty-mini">لا توجد بنود مدرجة.</div>';
+ document.querySelectorAll("[data-agenda]").forEach(el=>el.addEventListener("change",()=>{const z=getAgenda();z[Number(el.dataset.agenda)].done=el.checked;saveAgenda(z);renderAgenda()}));
+ document.querySelectorAll("[data-agenda-delete]").forEach(el=>el.addEventListener("click",()=>{const z=getAgenda();z.splice(Number(el.dataset.agenda),1);saveAgenda(z);renderAgenda()}));
+}
+function renderDecisions(){
+ const d=getDecisions();$("decisionCount").textContent=d.length;
+ $("decisionList").innerHTML=d.length?d.slice().reverse().map(x=>'<div class="decision-item"><div class="decision-text"><b>'+esc(x.title)+'</b><span class="decision-meta">'+esc(x.by)+' • '+esc(x.date)+'</span>'+(x.details?'<div style="margin-top:4px;color:#b7c5bc">'+esc(x.details)+'</div>':'')+'</div></div>').join(''):'<div class="empty-mini">لم تُسجل قرارات في هذه الغرفة.</div>';
+}
+function addAgenda(){const text=prompt("اكتب بند جدول الأعمال:");if(!text||!text.trim())return;const a=getAgenda();a.push({text:text.trim(),done:false,created:now()});saveAgenda(a);renderAgenda();notify("تمت إضافة بند جدول الأعمال")}
+function addDecision(){const title=prompt("عنوان القرار:");if(!title||!title.trim())return;const details=prompt("تفاصيل القرار (اختياري):")||"";const d=getDecisions();d.push({title:title.trim(),details:details.trim(),by:currentRole(),date:now()});saveDecisions(d);renderDecisions();notify("تم تسجيل القرار في سجل هذه الغرفة")}
+function renderAll(){$("roomTitle").textContent=room;renderMessages();renderVote();renderAgenda();renderDecisions();}
 async function sendMessage(e){e.preventDefault();const value=$("messageInput").value.trim();if(!value)return;let via="محلي";if(bleTx){try{await sendBLE(currentRole()+": "+value);via="BLE + محلي"}catch(err){notify("تعذر إرسال الرسالة عبر البلوتوث؛ تم حفظها محليًا")}}addMessage({type:"chat",sender:currentRole(),text:value,time:now(),via:via},true);$("messageInput").value=""}
-function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}activeVote={id:Date.now(),question:q,yes:0,no:0,voters:[],closed:false,created:now()};saveVotes(getVotes().concat([{question:q,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
-function castVote(choice){if(!activeVote||activeVote.closed)return;const who=currentRole();if(activeVote.voters.includes(who)){notify("تم تسجيل صوت هذه الصفة بالفعل");return}activeVote.voters.push(who);if(choice==="yes")activeVote.yes++;else activeVote.no++;renderVote();system("صوّت "+who+": "+(choice==="yes"?"موافق":"معارض"))}
-function closeVote(){if(!activeVote||activeVote.closed)return;activeVote.closed=true;saveVotes(getVotes().concat([{question:activeVote.question,yes:activeVote.yes,no:activeVote.no,closed:now(),status:"مغلق"}]));renderVote();system("تم إغلاق التصويت. موافق: "+activeVote.yes+"، معارض: "+activeVote.no)}
-function exportMinutes(){const payload={app:"Africistan Connect",version:"2.0",room:room,exportedAt:new Date().toISOString(),messages:getMessages(room),activeVote:activeVote};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});download(blob,"africistan-minutes-"+Date.now()+".json")}
+function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}if(activeVote&&!activeVote.closed){notify("أغلق التصويت الحالي أولًا");return}activeVote={id:Date.now(),room:room,question:q,yes:0,no:0,voters:[],closed:false,created:now()};saveActiveVote();saveVotes(getVotes().concat([{question:q,room:room,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
+function castVote(choice){if(!activeVote||activeVote.closed)return;const who=currentRole();if(activeVote.voters.includes(who)){notify("تم تسجيل صوت هذه الصفة بالفعل");return}activeVote.voters.push(who);if(choice==="yes")activeVote.yes++;else activeVote.no++;saveActiveVote();renderVote();system("صوّت "+who+": "+(choice==="yes"?"موافق":"معارض"))}
+function closeVote(){if(!activeVote||activeVote.closed)return;activeVote.closed=true;saveActiveVote();saveVotes(getVotes().concat([{question:activeVote.question,yes:activeVote.yes,no:activeVote.no,closed:now(),status:"مغلق"}]));renderVote();system("تم إغلاق التصويت. موافق: "+activeVote.yes+"، معارض: "+activeVote.no)}
+function exportMinutes(){const payload={app:"Africistan Connect",version:"2.1",room:room,exportedAt:new Date().toISOString(),messages:getMessages(room),agenda:getAgenda(),decisions:getDecisions(),voteHistory:getVotes(),activeVote:activeVote};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});download(blob,"africistan-minutes-"+Date.now()+".json")}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function clearRoom(){if(!confirm("هل تريد مسح جميع رسائل هذه الغرفة من هذا الجهاز؟ لا يمكن التراجع عن ذلك."))return;localStorage.removeItem(DB+room);renderMessages();notify("تم مسح سجل الغرفة من هذا الجهاز")}
 async function connectBLE(){
@@ -201,12 +231,17 @@ async function voiceNote(){
 }
 $("composer").addEventListener("submit",sendMessage);
 $("role").value=localStorage.getItem(ROLE)||"الملك عبد العزيز الأول";
+activeVote=safeParse(localStorage.getItem(ACTIVE+room),null);
 $("role").addEventListener("change",()=>{localStorage.setItem(ROLE,currentRole());renderAll()});
 $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 $("voteBtn").addEventListener("click",()=>$("voteModal").classList.add("open"));
 $("cancelVote").addEventListener("click",()=>$("voteModal").classList.remove("open"));
 $("createVote").addEventListener("click",startVote);
 $("exportBtn").addEventListener("click",exportMinutes);
+$("printBtn").addEventListener("click",()=>window.print());
+$("addAgendaBtn").addEventListener("click",addAgenda);
+$("addDecisionBtn").addEventListener("click",addDecision);
+$("messageSearch").addEventListener("input",renderMessages);
 $("clearBtn").addEventListener("click",clearRoom);
 $("bleBtn").addEventListener("click",connectBLE);
 $("voiceBtn").addEventListener("click",voiceNote);
@@ -218,6 +253,7 @@ $("netStatus").textContent=navigator.onLine?"متاح":"غير متاح";
 window.addEventListener("online",()=>$("netStatus").textContent="متاح");
 window.addEventListener("offline",()=>$("netStatus").textContent="غير متاح");
 if(bc)bc.onmessage=ev=>{const d=ev.data;if(!d||d.room!==room||!d.item)return;const list=getMessages(room);if(!list.some(m=>m.id&&m.id===d.item.id)){list.push(d.item);setMessages(room,list)}renderMessages()};
+window.addEventListener("storage",ev=>{if(ev.key===DB+room||ev.key===AGENDA+room||ev.key===DECISIONS+room||ev.key===ACTIVE+room){activeVote=safeParse(localStorage.getItem(ACTIVE+room),null);renderAll()}});
 renderRooms();renderAll();
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 })();
