@@ -96,7 +96,7 @@
     <div class="stat"><small>رسائل هذه الغرفة</small><strong id="messageCount">0</strong></div>
     <div class="stat"><small>بنود جدول الأعمال</small><strong id="agendaCount">0</strong></div>
     <div class="stat"><small>القرارات المسجلة</small><strong id="decisionCount">0</strong></div>
-    <div class="stat"><small>نوع الجلسة</small><strong style="font-size:13px">داخلية</strong></div>
+    <div class="stat"><small>التصويتات المسجلة</small><strong id="voteCount">0</strong></div>
   </div>
   <div class="stage" id="stage"></div>
   <div class="workspace">
@@ -173,7 +173,7 @@ function renderMessages(){
  el.scrollTop=el.scrollHeight;
 }
 function renderVote(){
- const v=activeVote;$("voteCount").textContent=getVotes().length;
+ const v=activeVote;$("voteCount").textContent=getVotes().filter(x=>x.status==="بدأ").length;
  if(!v){$("voteContent").className="notice";$("voteContent").textContent="لا يوجد تصويت نشط حاليًا.";return}
  const total=v.yes+v.no,closed=v.closed;
  $("voteContent").className="vote-card";
