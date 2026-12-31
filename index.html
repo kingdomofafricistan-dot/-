@@ -141,7 +141,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",
 function notify(s){const t=$("toast");t.textContent=s;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
 function now(){return new Date().toLocaleString("ar-EG",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"})}
 function currentRole(){return $("role").value}
-function addMessage(data,send){const list=getMessages(room);list.push(data);setMessages(room,list);renderMessages();if(send&&bc)bc.postMessage({room:room,item:data})}
+function addMessage(data,send){const item=Object.assign({id:String(Date.now())+"-"+Math.random().toString(36).slice(2)},data);const list=getMessages(room);list.push(item);setMessages(room,list);renderMessages();if(send&&bc)bc.postMessage({room:room,item:item})}
 function system(text){addMessage({type:"system",text:text,time:now()},true)}
 function renderRooms(){$("rooms").innerHTML=ROOMS.map((r,i)=>'<button class="room '+(r===room?"active":"")+'" data-room="'+i+'"><span class="dot"></span><span>'+esc(r)+'</span></button>').join("");document.querySelectorAll("[data-room]").forEach(b=>b.addEventListener("click",()=>{room=ROOMS[Number(b.dataset.room)];$("sidebar").classList.remove("open");renderRooms();renderAll()}))}
 function renderMessages(){
@@ -164,7 +164,7 @@ function renderVote(){
 }
 function renderAll(){$("roomTitle").textContent=room;renderMessages();renderVote();$("roleShort").textContent=currentRole().replace("وزير ","").slice(0,12)}
 async function sendMessage(e){e.preventDefault();const value=$("messageInput").value.trim();if(!value)return;let via="محلي";if(bleTx){try{await sendBLE(currentRole()+": "+value);via="BLE + محلي"}catch(err){notify("تعذر إرسال الرسالة عبر البلوتوث؛ تم حفظها محليًا")}}addMessage({type:"chat",sender:currentRole(),text:value,time:now(),via:via},true);$("messageInput").value=""}
-function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}activeVote={id:Date.now(),question:q,yes:0,no:0,voters:[],closed:false,created:now()};getVotes().push;saveVotes(getVotes().concat([{question:q,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
+function startVote(){const q=$("voteQuestion").value.trim();if(!q){notify("اكتب موضوع التصويت أولًا");return}activeVote={id:Date.now(),question:q,yes:0,no:0,voters:[],closed:false,created:now()};saveVotes(getVotes().concat([{question:q,created:now(),status:"بدأ"}]));$("voteModal").classList.remove("open");$("voteQuestion").value="";renderVote();system("بدأ تصويت وزاري محلي: "+q)}
 function castVote(choice){if(!activeVote||activeVote.closed)return;const who=currentRole();if(activeVote.voters.includes(who)){notify("تم تسجيل صوت هذه الصفة بالفعل");return}activeVote.voters.push(who);if(choice==="yes")activeVote.yes++;else activeVote.no++;renderVote();system("صوّت "+who+": "+(choice==="yes"?"موافق":"معارض"))}
 function closeVote(){if(!activeVote||activeVote.closed)return;activeVote.closed=true;saveVotes(getVotes().concat([{question:activeVote.question,yes:activeVote.yes,no:activeVote.no,closed:now(),status:"مغلق"}]));renderVote();system("تم إغلاق التصويت. موافق: "+activeVote.yes+"، معارض: "+activeVote.no)}
 function exportMinutes(){const payload={app:"Africistan Connect",version:"2.0",room:room,exportedAt:new Date().toISOString(),messages:getMessages(room),activeVote:activeVote};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});download(blob,"africistan-minutes-"+Date.now()+".json")}
@@ -217,7 +217,7 @@ $("stopBtn").addEventListener("click",()=>{stopMedia();notify("تم إيقاف �
 $("netStatus").textContent=navigator.onLine?"متاح":"غير متاح";
 window.addEventListener("online",()=>$("netStatus").textContent="متاح");
 window.addEventListener("offline",()=>$("netStatus").textContent="غير متاح");
-if(bc)bc.onmessage=ev=>{const d=ev.data;if(!d||d.room!==room||!d.item)return;const list=getMessages(room);if(!list.some(m=>m.id&&m.id===d.item.id)){list.push(d.item);setMessages(room,list);renderMessages()}};
+if(bc)bc.onmessage=ev=>{const d=ev.data;if(!d||d.room!==room||!d.item)return;const list=getMessages(room);if(!list.some(m=>m.id&&m.id===d.item.id)){list.push(d.item);setMessages(room,list)}renderMessages()};
 renderRooms();renderAll();
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 })();
