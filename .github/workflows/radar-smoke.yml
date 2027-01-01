@@ -1,0 +1,31 @@
+name: Africistan Radar live API smoke test
+on:
+  push:
+    branches: [main]
+    paths:
+      - "radar/**"
+      - "backend/radar-worker/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      API_BASE: https://africistan-radar-api.kingdomofafricistan.workers.dev
+    steps:
+      - name: Check deployed Worker health and D1 binding
+        run: |
+          curl --fail --silent --show-error --max-time 20 "$API_BASE/api/health" -o health.json
+          cat health.json
+          jq -e '.ok == true and .database == true and .provider == "adsb.lol"' health.json
+      - name: Check real ADS-B response (no simulated fallback)
+        run: |
+          curl --fail --silent --show-error --max-time 25 "$API_BASE/api/aircraft?lat=21.87&lon=33.74&dist=250" -o aircraft.json
+          jq -e '.source == "adsb.lol" and (.aircraft | type == "array") and (.fetched_at | type == "string")' aircraft.json
+          jq '{source, source_time, total, received: (.aircraft | length), stale, cached}' aircraft.json
+      - name: Check persistent event history endpoint
+        run: |
+          curl --fail --silent --show-error --max-time 20 "$API_BASE/api/events" -o events.json
+          jq -e '.database == true and (.events | type == "array")' events.json
