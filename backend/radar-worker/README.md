@@ -36,3 +36,5 @@ Diagnostic note: the smoke test reports upstream HTTP status and Worker error de
 Smoke-test reference region: Cairo (30.04, 31.23) to confirm non-empty live ADS-B traffic independently of the Bir Tawil area.
 
 The live smoke test requires at least one fresh ADS-B aircraft in the Cairo test radius; an empty Bir Tawil radius remains a valid real-world result.
+
+Provider diagnostics compare the public source and Worker proxy for the same Cairo coordinates.
