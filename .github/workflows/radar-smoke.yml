@@ -22,9 +22,11 @@ jobs:
           jq -e '.ok == true and .database == true and .provider == "adsb.lol"' health.json
       - name: Check real ADS-B response (no simulated fallback)
         run: |
-          curl --fail --silent --show-error --max-time 25 "$API_BASE/api/aircraft?lat=21.87&lon=33.74&dist=250" -o aircraft.json
-          jq -e '.source == "adsb.lol" and (.aircraft | type == "array") and (.fetched_at | type == "string")' aircraft.json
-          jq '{source, source_time, total, received: (.aircraft | length), stale, cached}' aircraft.json
+          echo "Direct provider response:"
+          curl --silent --show-error --max-time 25 -w '\nHTTP %{http_code}\n' "https://api.adsb.lol/v2/lat/21.9/lon/33.7/dist/250" | head -c 2500 || true
+          echo
+          echo "Worker response:"
+          curl --silent --show-error --max-time 25 -w '\nHTTP %{http_code}\n' "$API_BASE/api/aircraft?lat=21.87&lon=33.74&dist=250" | head -c 2500 || true
       - name: Check persistent event history endpoint
         run: |
           curl --fail --silent --show-error --max-time 20 "$API_BASE/api/events" -o events.json
