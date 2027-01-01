@@ -2,6 +2,11 @@ name: Deploy Africistan Connect to GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "radar/**"
+      - "backend/radar-worker/**"
+      - "docs/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 permissions:
   contents: read
