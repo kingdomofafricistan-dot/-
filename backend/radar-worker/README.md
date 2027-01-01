@@ -27,3 +27,6 @@ The public adsb.lol API has a daily request quota and its coverage depends on vo
 - Aircraft positions and identity fields may be missing or stale.
 - A proximity event means only that a fresh reported position was within 45 km of Bir Tawil.
 - This is an informational tracker, not an ATC system and cannot issue instructions or clearances.
+
+## Continuous smoke test
+GitHub Actions checks the deployed Worker health, D1 binding, live ADS-B response, and event-history endpoint whenever Radar source files change. It fails rather than accepting a simulated response.
