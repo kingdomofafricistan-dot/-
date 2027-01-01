@@ -30,3 +30,5 @@ The public adsb.lol API has a daily request quota and its coverage depends on vo
 
 ## Continuous smoke test
 GitHub Actions checks the deployed Worker health, D1 binding, live ADS-B response, and event-history endpoint whenever Radar source files change. It fails rather than accepting a simulated response.
+
+Diagnostic note: the smoke test reports upstream HTTP status and Worker error details so provider connectivity failures are visible rather than masked.
