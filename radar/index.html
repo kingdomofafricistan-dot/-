@@ -66,7 +66,7 @@ const rad=x=>x*Math.PI/180;
 function distanceKm(a,b){const R=6371,dLat=rad(b[0]-a[0]),dLon=rad(b[1]-a[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
 function fmt(v,unit=""){return v===null||v===undefined||v===""?"غير متاح":String(v)+unit}
 function ageText(sec){if(!Number.isFinite(sec))return"غير معروف";return sec<60?Math.round(sec)+" ثانية":Math.round(sec/60)+" دقيقة"}
-function isNear(p){return distanceKm([p.lat,p.lon],BT)<=45}
+function isNear(p){return Number.isFinite(p.seen_pos)&&p.seen_pos<=90&&distanceKm([p.lat,p.lon],BT)<=45}
 function markerIcon(p){const near=isNear(p),stale=(p.seen_pos??p.seen??999)>30;return L.divIcon({className:"",iconSize:[24,24],iconAnchor:[12,12],html:'<div class="pilot '+(near?"near":stale?"stale":"")+'">✈</div>'})}
 function setStatus(kind,msg){$("dot").className="dot"+(kind==="live"?" live":kind==="err"?" err":"");$("status").textContent=msg}
 function draw(){
