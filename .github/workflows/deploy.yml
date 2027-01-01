@@ -7,6 +7,7 @@ on:
       - "backend/radar-worker/**"
       - "docs/**"
       - ".github/workflows/deploy.yml"
+      - ".github/workflows/radar-smoke.yml"
   workflow_dispatch:
 permissions:
   contents: read
