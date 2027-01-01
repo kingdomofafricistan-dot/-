@@ -53,7 +53,7 @@
 <script>
 (()=>{
 "use strict";
-const API="https://africistan-radar-api.workers.dev";
+const API=location.origin;
 const BT=[21.87,33.74], $=id=>document.getElementById(id);
 const map=L.map("map",{zoomControl:false,worldCopyJump:true}).setView([22,10],3);
 L.control.zoom({position:"bottomright"}).addTo(map);
