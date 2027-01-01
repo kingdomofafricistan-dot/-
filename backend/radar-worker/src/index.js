@@ -80,7 +80,7 @@ async function recordNearEvents(env, aircraft) {
   const stmt = env.RADAR_DB.prepare(
     "INSERT INTO radar_events (hex, callsign, latitude, longitude, distance_km, created_at) " +
     "SELECT ?, ?, ?, ?, ?, ? WHERE NOT EXISTS (" +
-    "SELECT 1 FROM radar_events WHERE hex = ? AND created_at >= datetime('now', '-30 minutes'))"
+    "SELECT 1 FROM radar_events WHERE hex = ? AND datetime(created_at) >= datetime('now', '-30 minutes'))"
   );
   const jobs = aircraft.filter(a => a.seen_pos !== null && a.seen_pos <= 90)
     .map(a => ({ a, d: distanceKm(a.lat, a.lon, BT.lat, BT.lon) }))
