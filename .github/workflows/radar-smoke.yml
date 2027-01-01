@@ -15,6 +15,10 @@ jobs:
     env:
       API_BASE: https://africistan-radar-api.kingdomofafricistan.workers.dev
     steps:
+      - name: Check Cloudflare-hosted Radar interface
+        run: |
+          curl --fail --silent --show-error --max-time 20 "$API_BASE/" -o radar.html
+          grep -q "رادار أفريقستان 2.0" radar.html
       - name: Check deployed Worker health and D1 binding
         run: |
           curl --fail --silent --show-error --max-time 20 "$API_BASE/api/health" -o health.json
