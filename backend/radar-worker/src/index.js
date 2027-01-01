@@ -56,7 +56,7 @@ async function getAircraft(env, lat, lon, dist) {
     throw err;
   }
   const upstream = "https://api.adsb.lol/v2/lat/" + encodeURIComponent(keyLat) + "/lon/" + encodeURIComponent(keyLon) + "/dist/" + dist;
-  const res = await fetch(upstream, { headers: { "accept": "application/json", "user-agent": "AfricistanRadar/2.0 (live ADS-B display)" }, signal: AbortSignal.timeout(12000) });
+  const res = await fetch(upstream, { headers: { "accept": "application/json", "user-agent": "AfricistanRadar/2.0 (live ADS-B display)" }, signal: AbortSignal.timeout(30000) });
   if (!res.ok) {
     const err = new Error("ADS-B provider returned HTTP " + res.status);
     err.status = 502;
