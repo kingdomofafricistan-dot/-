@@ -3,7 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-12-17"
 
 [vars]
-ALLOWED_ORIGINS = "https://kingdomofafricistan-dot.github.io"
+ALLOWED_ORIGINS = "https://kingdomofafricistan-dot.github.io,https://africistan-radar-api.kingdomofafricistan.workers.dev"
 
 [[d1_databases]]
 binding = "RADAR_DB"
