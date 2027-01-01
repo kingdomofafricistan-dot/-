@@ -3,11 +3,11 @@
 واجهة متابعة ADS-B حقيقية، منفصلة عن Africistan Connect.
 
 ## Architecture
-- Frontend: `/radar/index.html` (GitHub Pages).
+- Frontend: served directly by the same Cloudflare Worker (source file: `/radar/index.html`).
 - API: Cloudflare Worker `africistan-radar-api`.
 - Database: Cloudflare D1 `africistan-radar-db`.
 - Live provider: adsb.lol public ADS-B API.
-- API base: `https://africistan-radar-api.workers.dev`.
+- Public app and API: `https://africistan-radar-api.kingdomofafricistan.workers.dev/`.
 
 ## API
 - `GET /api/health` — service status.
@@ -15,8 +15,7 @@
 - `GET /api/events` — recent proximity events stored in D1.
 
 ## Deployment
-The Worker is deployed separately from the Connect Worker. Its D1 binding is `RADAR_DB`.
-Run `schema.sql` against the D1 database before relying on event history.
+The Radar Worker is deployed separately from the Connect Worker. It serves the frontend at `/` and API at `/api/*`. Its D1 binding is `RADAR_DB`. The GitHub source is maintained under `radar/` and `backend/radar-worker/`.
 
 ## Honest coverage statement
 The map can be navigated worldwide, but the current public provider endpoint returns aircraft only within a radius of up to 250 nautical miles around the requested point. This is not a simultaneous full-planet aircraft snapshot. For continuous worldwide coverage, a contracted global data feed or a network of owned/partner receivers is required.
