@@ -1,0 +1,11 @@
+name = "africistan-radar-api"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[vars]
+ALLOWED_ORIGINS = "https://kingdomofafricistan-dot.github.io"
+
+[[d1_databases]]
+binding = "RADAR_DB"
+database_name = "africistan-radar-db"
+database_id = "b55580d6-f1a6-48d9-805c-deafe579e572"
