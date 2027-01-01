@@ -14,7 +14,7 @@
 <header class="top"><div class="brand"><div class="mark">AC</div><div><h1>Africistan Connect</h1><p>المنصة السحابية لمملكة أفريقستان العربية الإسلامية</p></div></div><div class="pill">Cloud Workspace • النسخة السحابية الأولى</div></header>
 <section id="authView" class="panel auth pad">
 <h2>الدخول إلى المنصة</h2><p class="muted">سجّل الدخول أو أنشئ حسابًا للوصول إلى مساحة العمل السحابية. كل غرفة محمية بعضوية المستخدم.</p>
-<input id="displayName" class="field hide" autocomplete="name" placeholder="الاسم الظاهر">
+<input id="displayName" class="field" autocomplete="name" placeholder="الاسم الظاهر (اختياري)">
 <input id="email" class="field" type="email" autocomplete="email" placeholder="البريد الإلكتروني">
 <input id="password" class="field" type="password" autocomplete="current-password" placeholder="كلمة المرور">
 <div class="row"><button id="signIn" class="btn primary">تسجيل الدخول</button><button id="signUp" class="btn">إنشاء حساب</button></div>
@@ -69,7 +69,7 @@ async function sendMessage(e){e.preventDefault();const body=$("messageInput").va
 async function joinMeeting(){if(!activeRoom)return;status("meetingStatus","جارٍ طلب تصريح الاجتماع...");const {data:{session}}=await supabase.auth.getSession();const response=await fetch(API_URL+"/api/meeting-token",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+session.access_token},body:JSON.stringify({workspaceId:workspace.id,roomId:activeRoom.id})});const data=await response.json();if(!response.ok)return status("meetingStatus",data.error||"تعذر بدء الاجتماع","error");try{const lk=await import("https://esm.sh/livekit-client@2");meeting=new lk.Room();meeting.on(lk.RoomEvent.TrackSubscribed,track=>{const el=track.attach();el.classList.add("media-tile");$("media").append(el);});meeting.on(lk.RoomEvent.Disconnected,()=>status("meetingStatus","انتهى الاتصال."));await meeting.connect(data.serverUrl,data.token);await meeting.localParticipant.setMicrophoneEnabled(true);await meeting.localParticipant.setCameraEnabled(true);for(const pub of meeting.localParticipant.trackPublications.values()){if(pub.track){const el=pub.track.attach();el.classList.add("media-tile");$("media").append(el);}}$("joinMeeting").classList.add("hide");$("leaveMeeting").classList.remove("hide");status("meetingStatus","أنت متصل بالاجتماع الصوتي والمرئي.","ok");}catch(err){status("meetingStatus","فشل الاتصال: "+err.message,"error");}}
 async function leaveMeeting(){if(meeting){await meeting.disconnect();meeting=null;}$("media").innerHTML="";$("joinMeeting").classList.remove("hide");$("leaveMeeting").classList.add("hide");status("meetingStatus","تم إنهاء الاجتماع.");}
 $("signIn").onclick=signIn;$("signUp").onclick=signUp;$("createWorkspace").onclick=createWorkspace;$("composer").addEventListener("submit",sendMessage);$("joinMeeting").onclick=joinMeeting;$("leaveMeeting").onclick=leaveMeeting;$("signOut").onclick=async()=>{await leaveMeeting();if(channel)await supabase.removeChannel(channel);await supabase.auth.signOut();user=null;workspace=null;rooms=[];activeRoom=null;showAuth();};
-$("signUp").addEventListener("click",()=>{$("displayName").classList.remove("hide");});
+
 const {data:{session}}=await supabase.auth.getSession();if(session){user=session.user;await boot();}
 supabase.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session){user=session.user;await boot();}if(event==="SIGNED_OUT"){user=null;showAuth();}});
 </script>
