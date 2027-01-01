@@ -94,8 +94,9 @@ async function refresh(force=false){
   const d=await r.json();if(!r.ok)throw new Error(d.error||"HTTP "+r.status);
   fleet=Array.isArray(d.aircraft)?d.aircraft:[];draw();
   const ts=d.source_time?new Date(d.source_time).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
-  $("updated").textContent=ts?"• "+ts:"";setStatus("live","بيانات مباشرة • "+fleet.length+" طائرة");
-  $("notice").className="notice good";$("notice").textContent="تم استلام بيانات حقيقية من "+d.source+". آخر تحديث المصدر: "+(ts||"غير متاح")+". المعروض ضمن دائرة 250 ميلًا بحريًا من مركز الخريطة.";
+  $("updated").textContent=ts?"• "+ts:"";
+  if(d.stale){setStatus("err","بيانات مخزنة مؤقتًا");$("notice").className="notice error";$("notice").textContent="المصدر تجاوز سقف الطلبات مؤقتًا؛ نعرض آخر بيانات محفوظة مع توضيح أنها ليست مباشرة. وقت المصدر: "+(ts||"غير متاح")+"."}
+  else{setStatus("live","بيانات مباشرة • "+fleet.length+" طائرة");$("notice").className="notice good";$("notice").textContent="تم استلام بيانات حقيقية من "+d.source+". آخر تحديث المصدر: "+(ts||"غير متاح")+". المعروض ضمن دائرة 250 ميلًا بحريًا من مركز الخريطة."}
   if(selected){const fresh=fleet.find(p=>p.hex===selected.hex);if(fresh)showDetails(fresh);else{$("details").classList.remove("show");selected=null}}
   await loadEvents();
  }catch(e){setStatus("err","تعذر جلب البيانات الحية");$("notice").className="notice error";$("notice").textContent="لم تصل بيانات حقيقية: "+e.message+". لا توجد محاكاة بديلة. جرّب لاحقًا أو غيّر المنطقة."}
