@@ -40,3 +40,5 @@ The live smoke test requires at least one fresh ADS-B aircraft in the Cairo test
 Provider diagnostics compare the public source and Worker proxy for the same Cairo coordinates.
 
 The smoke test now fails unless the Worker returns at least one fresh aircraft from the live Cairo ADS-B query.
+
+The CI suite also verifies that the HTML dashboard is served from the Worker root URL.
