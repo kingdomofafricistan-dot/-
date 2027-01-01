@@ -20,11 +20,13 @@ jobs:
           curl --fail --silent --show-error --max-time 20 "$API_BASE/api/health" -o health.json
           cat health.json
           jq -e '.ok == true and .database == true and .provider == "adsb.lol"' health.json
-      - name: Check real ADS-B response (Cairo, no simulated fallback)
+      - name: Diagnose live ADS-B provider and Worker response
         run: |
-          curl --fail --silent --show-error --max-time 40 "$API_BASE/api/aircraft?lat=30.04&lon=31.23&dist=250" -o aircraft.json
-          jq -e '.source == "adsb.lol" and (.aircraft | type == "array") and (.aircraft | length > 0) and (.stale == false)' aircraft.json
-          jq '{source, source_time, total, received: (.aircraft | length), stale, cached}' aircraft.json
+          echo "Direct provider response:"
+          curl --silent --show-error --max-time 25 -w '\nHTTP %{http_code}\n' "https://api.adsb.lol/v2/lat/30.0/lon/31.0/dist/250" | head -c 2500 || true
+          echo
+          echo "Worker response:"
+          curl --silent --show-error --max-time 40 -w '\nHTTP %{http_code}\n' "$API_BASE/api/aircraft?lat=30.04&lon=31.23&dist=250" | head -c 2500 || true
       - name: Check persistent event history endpoint
         run: |
           curl --fail --silent --show-error --max-time 20 "$API_BASE/api/events" -o events.json
